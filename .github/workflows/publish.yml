@@ -91,6 +91,8 @@ jobs:
               with:
                   node-version-file: ".node-version"
 
+            - name: Install production dependencies
+              run: npm install --omit=dev --ignore-scripts --no-package-lock
             - name: Publish
               run: npx jsr publish
 
