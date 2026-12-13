@@ -71,6 +71,7 @@ function __bridge_init_async(load) {
 
 async function __bridge_load(module, imports) {
 	if (typeof Response === "function" && module instanceof Response) {
+		if (!module.ok) throw new Error("Failed to fetch Wasm (HTTP " + module.status + ")");
 		if (typeof WebAssembly.instantiateStreaming === "function") {
 			try {
 				return await WebAssembly.instantiateStreaming(module, imports);

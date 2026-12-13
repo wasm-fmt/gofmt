@@ -8,7 +8,8 @@
 		"./esm": "./gofmt_esm.js",
 		"./node": "./gofmt_node.js",
 		"./bundler": "./gofmt.js",
-		"./web": "./gofmt_web.js"
+		"./web": "./gofmt_web.js",
+		"./factory": "./gofmt_factory.js"
 	},
 	"publish": {
 		"include": [

@@ -34,8 +34,8 @@
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@wasm-fmt/bindgen@0.0.1",
-        "npm:@wasm-fmt/runtime@0.0.1"
+        "npm:@wasm-fmt/bindgen@0.2.1",
+        "npm:@wasm-fmt/runtime@0.2.1"
       ]
     }
   }

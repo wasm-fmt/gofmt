@@ -48,12 +48,17 @@
 			"types": "./gofmt_vite.d.ts",
 			"default": "./gofmt_vite.js"
 		},
+		"./factory": {
+			"types": "./gofmt_factory.d.ts",
+			"default": "./gofmt_factory.js"
+		},
 		"./wasm": "./gofmt.wasm",
+		"./component": "./gofmt.component.wasm",
 		"./package.json": "./package.json",
 		"./*": "./*"
 	},
 	"scripts": {
-		"build": "tinygo build -o=gofmt.wasm -target=wasm-unknown -gc=conservative -no-debug ./src && npm run build:bindings",
+		"build": "tinygo build -o=gofmt.wasm -target=wasm-unknown -gc=conservative -no-debug ./src && wasm-fmt-component build gofmt.wasm gofmt.wasm && npm run build:bindings",
 		"build:bindings": "wasm-fmt-bindgen",
 		"check": "dprint check && npm run check:bindings",
 		"check:bindings": "deno check bindings/gofmt_binding.js",
@@ -65,10 +70,10 @@
 		"version": "node ./scripts/sync_version.js && git add ."
 	},
 	"dependencies": {
-		"@wasm-fmt/runtime": "0.0.1"
+		"@wasm-fmt/runtime": "0.2.1"
 	},
 	"devDependencies": {
-		"@wasm-fmt/bindgen": "0.0.1"
+		"@wasm-fmt/bindgen": "0.2.1"
 	},
 	"publishConfig": {
 		"access": "public"

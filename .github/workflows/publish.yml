@@ -15,21 +15,22 @@ jobs:
               with:
                   node-version-file: ".node-version"
 
-            - run: |
-                  wget -P ${{ runner.temp }} https://github.com/tinygo-org/tinygo/releases/download/v0.42.0/tinygo_0.42.0_amd64.deb
-                  yes | sudo dpkg -i ${{ runner.temp }}/tinygo_0.42.0_amd64.deb
-
+            - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+            - name: Install component builder
+              run: |
+                  version=$(node -p 'require("./package.json").devDependencies["@wasm-fmt/bindgen"]')
+                  cargo install wasm-fmt-component --locked --version "$version"
             - run: npm install --ignore-scripts --no-package-lock
             - name: Build
               run: npm run build
+            - run: git diff --exit-code -- "*.js" "*.d.ts"
 
             - name: Upload
               uses: actions/upload-artifact@v7
               with:
                   name: build
                   path: |
-                      gofmt.js
-                      gofmt.wasm
+                      *.wasm
 
     publish-npm:
         if: startsWith(github.ref, 'refs/tags/v')
