@@ -2,7 +2,7 @@
 	"name": "@wasm-fmt/gofmt",
 	"description": "A wasm based golang formatter",
 	"author": "magic-akari <akari.ccino@gmail.com>",
-	"version": "0.7.3",
+	"version": "0.8.0",
 	"license": "MIT OR Apache-2.0",
 	"keywords": [
 		"wasm",
