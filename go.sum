@@ -1,2 +1,4 @@
 github.com/wasm-fmt/bridge/fdk-go v0.2.1 h1:Es7aI4Y2N8bfeWcnT60c+xT7HtjP306z7fARzflzhK0=
 github.com/wasm-fmt/bridge/fdk-go v0.2.1/go.mod h1:s0uCkflVe9aStATKclCC8a1D305O4VSWShZEMhC4Vbs=
+github.com/wasm-fmt/bridge/fdk-go v0.2.2 h1:ZDIJQsE47KLSK2eZ+Ued7b5eakQut7XHfVaNPiD3gvg=
+github.com/wasm-fmt/bridge/fdk-go v0.2.2/go.mod h1:s0uCkflVe9aStATKclCC8a1D305O4VSWShZEMhC4Vbs=

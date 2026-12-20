@@ -5,7 +5,9 @@
     "jsr:@std/fs@*": "1.0.23",
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "jsr:@std/path@*": "1.1.4",
-    "jsr:@std/path@^1.1.4": "1.1.4"
+    "jsr:@std/path@^1.1.4": "1.1.4",
+    "npm:@wasm-fmt/bindgen@0.2.2": "0.2.2",
+    "npm:@wasm-fmt/runtime@0.2.2": "0.2.2"
   },
   "jsr": {
     "@std/assert@1.0.19": {
@@ -31,11 +33,23 @@
       ]
     }
   },
+  "npm": {
+    "@wasm-fmt/bindgen@0.2.2": {
+      "integrity": "sha512-AFBuF8TIaR/phAe628JNDEqAAVsq4cS/s8VFl4B8I9KXrPvDMwiH2fQ3OYnSM2z5VOkqE1qKbnGqB7qXgD5kXA==",
+      "dependencies": [
+        "@wasm-fmt/runtime"
+      ],
+      "bin": true
+    },
+    "@wasm-fmt/runtime@0.2.2": {
+      "integrity": "sha512-fzFLIYRIxi87T5TaS1ExJ+nC9zceJCXt5ref5+B3jtRlq8ccwjv/pp5p2TLEtie+sUzo6KGDrmDgtNSot1AsRQ=="
+    }
+  },
   "workspace": {
     "packageJson": {
       "dependencies": [
-        "npm:@wasm-fmt/bindgen@0.2.1",
-        "npm:@wasm-fmt/runtime@0.2.1"
+        "npm:@wasm-fmt/bindgen@0.2.2",
+        "npm:@wasm-fmt/runtime@0.2.2"
       ]
     }
   }
